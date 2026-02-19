@@ -1,0 +1,231 @@
+/* ========================================================= */
+/* 1. RESET & NỀN GỖ SANG TRỌNG                              */
+/* ========================================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    /* Lớp 1: Đánh sáng Spotlight (tối 4 góc, sáng ở giữa chiếu vào sách)
+       Lớp 2: Họa tiết vân gỗ
+       Lớp 3: Màu nền gỗ (chỉnh đậm hơn một chút cho sang) */
+    background: 
+        radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 15%, rgba(0,0,0,0.85) 100%),
+        url('https://www.transparenttextures.com/patterns/wood-pattern.png'),
+        linear-gradient(to bottom, #4a3026, #2a1a14);
+    height: 100vh;
+    overflow: hidden;
+    display: flex; justify-content: center; align-items: center;
+    font-family: 'Playfair Display', serif;
+}
+
+/* ========================================================= */
+/* 2. NÚT BẬT/TẮT NHẠC (GÓC DƯỚI)                            */
+/* ========================================================= */
+#music-btn {
+    position: fixed; bottom: 20px; right: 20px; z-index: 10000;
+    background: #732232; color: #fff; border: 2px solid #cfb56b;
+    padding: 10px 20px; border-radius: 30px; font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.5); transition: 0.3s;
+}
+#music-btn:hover { transform: scale(1.05); background: #8c2a3e; }
+
+/* ========================================================= */
+/* 3. VÙNG BẤM LẬT TRANG TÀNG HÌNH                           */
+/* ========================================================= */
+.click-zone { position: absolute; top: 0; width: 20vw; height: 100%; z-index: 9999; cursor: pointer; }
+.click-left { left: 0; } 
+.click-right { right: 0; }
+
+/* ========================================================= */
+/* 4. SÂN KHẤU & KHUNG SÁCH BÌA DA                           */
+/* ========================================================= */
+.book-stage {
+    perspective: 3500px;
+    width: 90vw; max-width: 1200px; height: 90vh; max-height: 800px;
+    display: flex; justify-content: center; align-items: center;
+}
+
+.book-container {
+    position: relative; width: 100%; height: 100%;
+    background: #732232; /* Màu bìa da đỏ rượu vang */
+    border-radius: 10px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4), inset 0 0 50px rgba(0,0,0,0.5);
+    padding: 15px; border: 3px solid #4a121d;
+}
+
+/* Trang trí góc kim loại */
+.corner-decoration {
+    position: absolute; width: 50px; height: 50px;
+    background: linear-gradient(45deg, #cfb56b, #aa8f48); /* Màu vàng đồng */
+    border: 2px solid #7a632d;
+    box-shadow: inset 2px 2px 5px rgba(255,255,255,0.3), 3px 3px 5px rgba(0,0,0,0.3);
+    z-index: 100;
+}
+.top-left { top: -5px; left: -5px; border-radius: 5px 0 20px 0; }
+.top-right { top: -5px; right: -5px; border-radius: 0 5px 0 20px; }
+.bottom-left { bottom: -5px; left: -5px; border-radius: 0 20px 0 5px; }
+.bottom-right { bottom: -5px; right: -5px; border-radius: 20px 0 5px 0; }
+
+/* ========================================================= */
+/* 5. CẤU TRÚC 3D CỦA TỜ GIẤY                                */
+/* ========================================================= */
+.book {
+    width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+.paper {
+    position: absolute; width: 50%; height: 100%; top: 0; right: 0;
+    transform-style: preserve-3d; transform-origin: left center;
+    transition: transform 1.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+.paper.flipped { transform: rotateY(-180deg); }
+
+/* Mặt giấy & Texture giấy cổ */
+.front, .back {
+    position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+    background-color: #f4eadd; 
+    background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+    border: 10px solid transparent; border-image: url('https://i.imgur.com/Vu93f2Y.png') 30 round;
+    padding: 40px; overflow-y: auto; overflow-x: hidden;
+}
+.front { border-radius: 0 5px 5px 0; box-shadow: inset 20px 0 30px rgba(0,0,0,0.1); }
+.back { border-radius: 5px 0 0 5px; transform: rotateY(180deg); box-shadow: inset -20px 0 30px rgba(0,0,0,0.1); }
+
+/* Bóng râm giả ở gáy sách tạo độ sâu cong */
+.front::after { content: ''; position: absolute; top:0; left:0; width: 30px; height:100%; background: linear-gradient(to right, rgba(0,0,0,0.2), transparent); pointer-events: none;}
+.back::after { content: ''; position: absolute; top:0; right:0; width: 30px; height:100%; background: linear-gradient(to left, rgba(0,0,0,0.2), transparent); pointer-events: none;}
+
+/* ========================================================= */
+/* 6. TYPOGRAPHY (CHỮ ĐEN TUYỀN, SIÊU ĐẬM, TO RÕ)             */
+/* ========================================================= */
+h1 { 
+    font-family: 'Great Vibes', cursive; font-size: 5.5rem; 
+    color: #732232; text-align: center; margin-bottom: 10px; 
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2); 
+}
+h2 { 
+    font-family: 'Great Vibes', cursive; font-size: 4rem; 
+    color: #732232; text-align: center; margin: 20px 0; 
+    font-weight: bold;
+}
+.divider { 
+    text-align: center; margin: 15px 0 30px 0; color: #a67c52; 
+    font-size: 2rem; font-weight: bold; 
+}
+.divider::before, .divider::after { content: '— ❦ —'; }
+
+p {
+    color: #000000 !important; /* Đen tuyệt đối 100% */
+    font-weight: 900 !important; /* Đậm nhất có thể */
+    text-shadow: 0px 0px 1px rgba(0,0,0,0.3); /* Viền mờ nhẹ giúp chữ cực kỳ sắc nét */
+    text-align: left !important; /* Căn trái để tránh bị lỗi khoảng trắng rộng */
+}
+/* Chữ cái đầu dòng viết hoa khổng lồ nghệ thuật */
+p:first-of-type::first-letter { 
+    font-family: 'Great Vibes', cursive; font-size: 6rem; float: left; 
+    line-height: 0.8; padding-right: 15px; color: #732232; 
+}
+
+/* ========================================================= */
+/* 7. TRANG BÌA SÁCH                                         */
+/* ========================================================= */
+.page-cover { 
+    background: url('https://www.transparenttextures.com/patterns/leather.png'), #732232; 
+    border: none; padding: 50px; display: flex; flex-direction: column; 
+    justify-content: center; align-items: center; box-shadow: inset 0 0 50px rgba(0,0,0,0.5); 
+}
+.page-cover h1 { color: #cfb56b; text-shadow: 2px 2px 5px rgba(0,0,0,0.5); font-size: 6rem;}
+.cover-frame { 
+    padding: 15px; background: #cfb56b; box-shadow: 0 10px 20px rgba(0,0,0,0.4); 
+    border-radius: 5px; margin: 40px 0; transform: rotate(-2deg); 
+}
+.cover-frame img { width: 100%; max-height: 35vh; object-fit: cover; border: 2px solid #7a632d; }
+
+/* ========================================================= */
+/* 8. BỘ KHUNG ẢNH SCRAPBOOK (CHÂN THỰC & ĐA DẠNG)           */
+/* ========================================================= */
+.scrapbook-img { width: 100%; height: auto; display: block; transform: rotate(var(--rotation, 0deg)); transition: transform 0.3s ease; }
+
+/* 8.1 - Khung Polaroid Dán Băng Dính */
+.frame-polaroid { background: #fff; padding: 15px 15px 50px 15px; box-shadow: 3px 5px 15px rgba(0,0,0,0.3); margin: 30px auto; width: 85%; position: relative; --rotation: -2deg; }
+.frame-polaroid::before { content: ''; position: absolute; top: -15px; right: 25%; width: 110px; height: 35px; background: rgba(240, 230, 140, 0.8); transform: rotate(5deg); box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-left: 3px dotted rgba(0,0,0,0.1); border-right: 3px dotted rgba(0,0,0,0.1); }
+.frame-polaroid img { filter: sepia(30%) contrast(90%); border: 1px solid #eee; }
+
+/* 8.2 - Khung Tròn Lãng Mạn */
+.frame-circle { width: 70%; margin: 30px auto; aspect-ratio: 1 / 1; border-radius: 50%; border: 8px solid #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.3); overflow: hidden; position: relative; --rotation: 1deg; }
+.frame-circle::after { content: ''; position: absolute; top: -15px; left: -15px; right: -15px; bottom: -15px; border: 2px dashed #cfb56b; border-radius: 50%; pointer-events: none; }
+.frame-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 8.3 - Khung Viền Hoa Văn Sang Trọng */
+.frame-ornate { width: 90%; margin: 40px auto; padding: 20px; border-image: url('https://i.imgur.com/Vu93f2Y.png') 30 round; border-width: 15px; border-style: solid; background: #fff; box-shadow: 5px 10px 30px rgba(0,0,0,0.25); --rotation: -1deg; }
+.frame-ornate img { border: 2px solid #a67c52; }
+
+/* 8.4 - Khung Ảnh Cũ Rách Mép */
+.frame-torn { width: 85%; margin: 30px auto; padding: 10px; background: #fff; -webkit-mask-image: radial-gradient(circle at 10px 50%, transparent 10px, black 11px); -webkit-mask-position: -10px 0; -webkit-mask-size: 20px 100%; box-shadow: 5px 5px 15px rgba(0,0,0,0.2); --rotation: 3deg; }
+.frame-torn img { filter: grayscale(40%) sepia(40%); border: 4px solid #fff; }
+
+/* ========================================================= */
+/* 9. LƯỚI ẢNH GALLERY (DÀNH CHO TRANG NHIỀU ẢNH)            */
+/* ========================================================= */
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; padding: 10px; }
+.gallery-item { background: #fff; padding: 8px 8px 25px 8px; box-shadow: 2px 3px 10px rgba(0,0,0,0.2); transform: rotate(var(--r)); transition: 0.3s; }
+.gallery-item:hover { transform: scale(1.1) rotate(0deg); z-index: 20; }
+.gallery-item img { width: 100%; height: 140px; object-fit: cover; border: 1px solid #eee; }
+
+/* Ẩn thanh cuộn nội bộ của tờ giấy để sách trông liền mạch */
+.front::-webkit-scrollbar, .back::-webkit-scrollbar { width: 0; }
+
+/* ========================================================= */
+/* 10. TRANG TRÍ NỀN BÀN GỖ (VẾT CÀ PHÊ & ĐOM ĐÓM)           */
+/* ========================================================= */
+
+/* Vết ly cà phê mờ ảo in trên mặt gỗ */
+.coffee-stain {
+    position: absolute;
+    bottom: 12%; right: 10%;
+    width: 130px; height: 130px;
+    border: 6px solid rgba(60, 30, 15, 0.4); /* Màu nâu cafe trong suốt */
+    border-radius: 50% 45% 55% 40%;
+    z-index: 1; /* Nằm ép xuống mặt bàn */
+    pointer-events: none;
+    box-shadow: inset 2px 2px 5px rgba(60, 30, 15, 0.2);
+    transform: rotate(20deg);
+}
+.coffee-stain::after {
+    content: ''; position: absolute; top: 10px; left: -5px; 
+    width: 120px; height: 115px;
+    border: 3px solid rgba(60, 30, 15, 0.3); 
+    border-radius: 40% 50% 45% 55%;
+}
+
+/* Đom đóm bay lơ lửng */
+.fireflies {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 2; pointer-events: none; overflow: hidden;
+}
+.fireflies i {
+    position: absolute; display: block; border-radius: 50%;
+    background: #ffeba8; /* Màu vàng sáng của đom đóm */
+    box-shadow: 0 0 10px #ffebb0, 0 0 20px #ffebb0, 0 0 30px #ffa500;
+    animation: fly 10s linear infinite; opacity: 0;
+}
+
+/* Tự động sinh ra vị trí và thời gian bay ngẫu nhiên cho 10 con đom đóm */
+.fireflies i:nth-child(1) { width: 5px; height: 5px; left: 10%; top: 80%; animation-duration: 15s; animation-delay: 0s; }
+.fireflies i:nth-child(2) { width: 8px; height: 8px; left: 25%; top: 90%; animation-duration: 12s; animation-delay: 2s; }
+.fireflies i:nth-child(3) { width: 4px; height: 4px; left: 45%; top: 70%; animation-duration: 18s; animation-delay: 1s; }
+.fireflies i:nth-child(4) { width: 6px; height: 6px; left: 65%; top: 85%; animation-duration: 14s; animation-delay: 3s; }
+.fireflies i:nth-child(5) { width: 7px; height: 7px; left: 85%; top: 75%; animation-duration: 16s; animation-delay: 0.5s; }
+.fireflies i:nth-child(6) { width: 5px; height: 5px; left: 15%; top: 15%; animation-duration: 20s; animation-delay: 4s; }
+.fireflies i:nth-child(7) { width: 6px; height: 6px; left: 80%; top: 20%; animation-duration: 17s; animation-delay: 2.5s; }
+.fireflies i:nth-child(8) { width: 9px; height: 9px; left: 55%; top: 10%; animation-duration: 19s; animation-delay: 5s; }
+.fireflies i:nth-child(9) { width: 4px; height: 4px; left: 35%; top: 25%; animation-duration: 13s; animation-delay: 1.5s; }
+.fireflies i:nth-child(10){ width: 7px; height: 7px; left: 95%; top: 50%; animation-duration: 16s; animation-delay: 3.5s; }
+
+/* Hiệu ứng bay từ dưới lên và mờ dần */
+@keyframes fly {
+    0% { transform: translateY(0) scale(0.5); opacity: 0; }
+    20% { opacity: 0.8; }
+    50% { transform: translateY(-300px) scale(1.2); opacity: 1; }
+    80% { opacity: 0.8; }
+    100% { transform: translateY(-600px) scale(0.5); opacity: 0; }
+}
